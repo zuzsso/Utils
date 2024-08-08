@@ -14,13 +14,18 @@ class FolderExistsEnsurer implements EnsureFolderExists
      */
     public function ensureFolderExists(string $folderPath, int $createWithPermissions = 0770): void
     {
+        $oldUmask = umask(0);
+
         if (
             !file_exists($folderPath) &&
             !mkdir($concurrentDirectory = $folderPath, $createWithPermissions, true) &&
             !is_dir($concurrentDirectory)
         ) {
+            umask($oldUmask);
             throw new UnableToCreateFolderException("Could not create folder: $folderPath");
         }
+
+        umask($oldUmask);
     }
 
     /**
