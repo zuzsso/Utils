@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Utils\Tests\Networking\Object;
 
 use LogicException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Utils\Networking\Type\IpV4;
 
 class IpV4Test extends TestCase
 {
-    public function correctlyBuildsObjectDataProvider(): array
+    public static function correctlyBuildsObjectDataProvider(): array
     {
         return [
             ['10.1.2.3'],
@@ -20,10 +21,7 @@ class IpV4Test extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider correctlyBuildsObjectDataProvider
-     * @param string $fixture
-     */
+    #[DataProvider('correctlyBuildsObjectDataProvider')]
     public function testCorrectlyBuildsObject(string $fixture): void
     {
         $sut = IpV4::constructFromString($fixture);
@@ -31,7 +29,7 @@ class IpV4Test extends TestCase
         self::assertEquals($fixture, $sut->__toString());
     }
 
-    public function correctlyFailsBuildingObjectDataProvider(): array
+    public static function correctlyFailsBuildingObjectDataProvider(): array
     {
         return [
             ['', "Unrecognized IP V4 address: ''"],
@@ -54,11 +52,7 @@ class IpV4Test extends TestCase
         ];
     }
 
-    /**
-     * @param string $fixture
-     * @param string $exceptionMessage
-     * @dataProvider correctlyFailsBuildingObjectDataProvider
-     */
+    #[DataProvider('correctlyFailsBuildingObjectDataProvider')]
     public function testCorrectlyFailsBuildingObject(string $fixture, string $exceptionMessage): void
     {
         $this->expectExceptionMessage($exceptionMessage);
@@ -67,7 +61,7 @@ class IpV4Test extends TestCase
         IpV4::constructFromString($fixture);
     }
 
-    public function correctlyComparesIpV4DataProvider(): array
+    public static function correctlyComparesIpV4DataProvider(): array
     {
         return [
             ['127.1.2.3', '127.1.2.3', true],
@@ -78,14 +72,7 @@ class IpV4Test extends TestCase
         ];
     }
 
-    /**
-     * @param string $ip1AsString
-     * @param string $ip2AsString
-     * @param bool $expected
-     * @return void
-     * @dataProvider correctlyComparesIpV4DataProvider
-     */
-    public function testCorrectlyComparesIpV4(string $ip1AsString, string $ip2AsString, bool $expected): void
+    #[DataProvider('correctlyComparesIpV4DataProvider')]public function testCorrectlyComparesIpV4(string $ip1AsString, string $ip2AsString, bool $expected): void
     {
         $ip1 = IpV4::constructFromString($ip1AsString);
         $ip2 = IpV4::constructFromString($ip2AsString);

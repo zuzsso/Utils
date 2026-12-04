@@ -6,7 +6,6 @@ namespace Utils;
 
 use Utils\Cryptography\CryptographyDependencyInjection;
 use Utils\Database\DatabaseDependencyInjection;
-use Utils\DateAndTime\DateAndTimeDependencyInjection;
 use Utils\EmailAddress\EmailAddressDependencyInjection;
 use Utils\Files\FilesDependencyInjection;
 use Utils\JsonValidator\JsonPayloadValidatorDependencyInjection;
@@ -28,7 +27,6 @@ class UtilsDependencyInjectionManifest extends AbstractDependencyInjection
     {
         return array_merge(
             CryptographyDependencyInjection::getDependencies(),
-            DateAndTimeDependencyInjection::getDependencies(),
             EmailAddressDependencyInjection::getDependencies(),
             FilesDependencyInjection::getDependencies(),
             MathDependencyInjection::getDependencies(),

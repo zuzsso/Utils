@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Utils\Tests\System;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Utils\System\Service\System64BitChecker;
@@ -53,7 +54,7 @@ class System64BitCheckerTest extends TestCase
         );
     }
 
-    public function is64BitSystemDataProvider(): array
+    public static function is64BitSystemDataProvider(): array
     {
         return [
             ['64'],
@@ -64,19 +65,14 @@ class System64BitCheckerTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $osDescription
-     * @return void
-     * @dataProvider is64BitSystemDataProvider
-     */
-    public function testIs64BitSystem(string $osDescription): void
+    #[DataProvider('is64BitSystemDataProvider')]public function testIs64BitSystem(string $osDescription): void
     {
-        $this->getPhpIntSizeConstant->expects(self::once())->method('get')->willReturn(8);
-        $this->calculateSizeOfOnesComplementOfZero->expects(self::once())->method('calculate')->willReturn(64);
-        $this->getOSDescription->expects(self::once())->method('get')->willReturn($osDescription);
+        $this->getPhpIntSizeConstant->expects($this->once())->method('get')->willReturn(8);
+        $this->calculateSizeOfOnesComplementOfZero->expects($this->once())->method('calculate')->willReturn(64);
+        $this->getOSDescription->expects($this->once())->method('get')->willReturn($osDescription);
         $this
             ->calculateSigned64BitIntFromString
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('calculate')
             ->willReturn(9223372036854775807);
 
@@ -86,7 +82,7 @@ class System64BitCheckerTest extends TestCase
     /**
      * @return array
      */
-    public function isNot64BitSystemDataProvider(): array
+    public static function isNot64BitSystemDataProvider(): array
     {
         // All good except the int size constant
         $suite01 = [
@@ -126,30 +122,23 @@ class System64BitCheckerTest extends TestCase
         return array_merge($suite01, $suite02, $suite03, $suite04);
     }
 
-    /**
-     * @param int $intSizeConstant
-     * @param int $sizeOneComplement
-     * @param string $osDescription
-     * @param int $intFromString
-     * @return void
-     * @dataProvider isNot64BitSystemDataProvider
-     */
+    #[DataProvider('isNot64BitSystemDataProvider')]
     public function testIsNot64BitSystem(
         int $intSizeConstant,
         int $sizeOneComplement,
         string $osDescription,
         int $intFromString
     ): void {
-        $this->getPhpIntSizeConstant->expects(self::once())->method('get')->willReturn($intSizeConstant);
+        $this->getPhpIntSizeConstant->expects($this->once())->method('get')->willReturn($intSizeConstant);
 
         $this
             ->calculateSizeOfOnesComplementOfZero
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('calculate')
             ->willReturn($sizeOneComplement);
 
-        $this->getOSDescription->expects(self::once())->method('get')->willReturn($osDescription);
-        $this->calculateSigned64BitIntFromString->expects(self::once())->method('calculate')->willReturn($intFromString);
+        $this->getOSDescription->expects($this->once())->method('get')->willReturn($osDescription);
+        $this->calculateSigned64BitIntFromString->expects($this->once())->method('calculate')->willReturn($intFromString);
 
         self::assertFalse($this->sut->is64Bits());
     }

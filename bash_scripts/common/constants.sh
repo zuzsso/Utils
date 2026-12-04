@@ -1,5 +1,8 @@
 #!/bin/bash
 
 # shellcheck disable=SC2034
-PROJECT_PATH='/var/www/html/Utils/'
+
+SCRIPT_PATH=$(dirname "$(readlink -f "$0")");
+PROJECT_PATH="$SCRIPT_PATH/../../"
 PHP_CS_FIXER_PATH="${PROJECT_PATH}vendor/bin/php-cs-fixer"
+PHP_UNIT_BIN_PATH="${PROJECT_PATH}vendor/bin/phpunit"
