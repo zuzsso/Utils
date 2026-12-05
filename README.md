@@ -1,5 +1,3 @@
-# Build
-Run the command `./build.sh`
+# About
 
-# Dependency Injection map
-If you use PHP-DI, add `UtilsDependencyInjectionManifest::getDependencies(),` to the container array
+This library is no longer supported. It has been broken down into dedicated libraries. Search this current repo to get the equivalent functionality.
